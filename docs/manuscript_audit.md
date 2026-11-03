@@ -14,10 +14,19 @@ Applied to the Doc after Bill approved: section 2 (abstract); items 3.1-3.9, 3.1
 
 Section 5 (repo housekeeping) is committed.
 
-Still open:
-- Section 1 (only you can supply these).
-- The approved-wording Chapter II items needing re-approval: 3.10, 3.12, 3.13, 3.19 with 4.10, 3.20, 3.24, 3.30.
-- The judgement calls: 3.31, 3.40, 3.41 (Chapter III only; the abstract now says "for normalization"), 3.42, the second sentence of 3.44, and 3.48.
+Second pass, also on 2026-11-03, after Bill approved "all the Chapter II re-approvals and judgement calls":
+- 3.10, 3.12, 3.13, 3.20, 3.24 and 3.30 applied as proposed. 3.12 and 3.30 were merged into the Phase 3 paragraph.
+- 3.19 and 4.10 applied in part. Removed: Shazeer et al. (2017, mixture-of-experts) and Wang et al. (2020). Kept: Shazeer (2019), as the multi-query attention that the grouped-query substitution generalizes (it is cited in Tables 3 and 9); Strubell et al. (2019); and Kaplan et al. (2020), relabelled "for per-component FLOP accounting" because Data analysis cites it for FLOP counting. Added years to Katharopoulos et al. and Lan et al. Wang et al. stays in the references, since it is still cited in the literature review.
+- 3.18 closed: Table 1's inference-only exclusion now reads "unless the source is admitted only as method (it defines a technique the study implements)".
+- 3.31 applied: a sentence added to the Table 3 note.
+- 3.40 applied: "rose 3.8 to 6.8 points above".
+- 3.41 applied in Chapter III and Chapter IV: "changing only the implementation recovered much of the available saving without changing the function, and for normalization the implementation mattered more than the algorithm".
+- 3.42: no change. Lefaudeux et al. (2022) stays as a method citation; the manuscript does not claim the kernel is derived from it, and Table 3 lists it as "Admitted as method".
+- 3.44 (second sentence) and 3.48 applied (Recommendation 1 and RQ5 Priority components).
+
+All 16 edits were checked against a fresh read of the Doc.
+
+Still open: section 1, and one "small-scale cloud GPU profiling" left in the Chapter I Statement of the Problem (approved wording C3, not covered by 3.24).
 
 ## 1. Blockers: author-only items (cannot be fixed from the repo)
 

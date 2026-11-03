@@ -67,7 +67,7 @@ Four limits apply. The savings are estimates built from isolated measurements, a
 | Published results | `data/manual/substitutions.csv` published_metric and published_value |
 | rope_fused recovers 56% to 78% of the removal's saving | delta / replaced_c3 per configuration (equals methods.md 16.1) |
 | Fused RMSNorm costs more in 3, all 1.4B FP16 | T10.csv (1.4B 512, 1024, 2048 FP16) |
-| Factorized input side -0.01% to +0.11%; under 1% of the total saving (max 0.7%) | recomputed per pass from embed_lookup and factorized_embed_in energies (analysis code, run 3) |
+| Factorized input side -0.01% to +0.11%; under 1% of the total saving (max 0.7%) | ad hoc computation from data/raw/passes.csv, run 3 (embed_lookup minus factorized_embed_in energy per matched pass, over the baseline total); not produced by src/anatomy/analysis.py, whose substitution_deltas groups input and output into one factorized_embed substitution |
 | Output embedding to 128 cost 3.6 points | capability.csv out_proj (H. W. Chung et al., 2021) |
 | Recovered: sdpa 30% to 76%; gqa 26% to 46% | delta / replaced_c3 per configuration |
 | Spearman 0.92 (predicted time ratio) and 0.68 (predicted bytes ratio) over 126 pairs | analytical.csv t_hat x count and bytes x count ratios against measured energy ratios (nope excluded) |

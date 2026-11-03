@@ -441,7 +441,7 @@ def run(passes_csv: Path = RAW / "passes.csv", idle_csv: Path = RAW / "idle.csv"
     ta_rule = [{"component": c, **decide([(r["memory_bound"], r["c4_dyn_med"], r["c4_dyn_iqr"])
                                           for r in summary if r["component"] == c])} for c in TESTED]
     # Appendix: the rule with C3 renormalized over the 8 components, i.e. any Unattributed energy
-    # (negative in 8 configs) spread over the components in proportion to their energy
+    # (negative in 5 configs in run 3) spread over the components in proportion to their energy
     tn_rule = [{"component": c, **decide([(r["memory_bound"], r["c4_components_med"], r["c4_components_iqr"])
                                           for r in summary if r["component"] == c])} for c in TESTED]
     for name, rows in (("T4", t4), ("T5", t5), ("T6", t6), ("T7", t7), ("TA1_dynamic", ta),

@@ -26,7 +26,18 @@ Second pass, also on 2026-11-03, after Bill approved "all the Chapter II re-appr
 
 All 16 edits were checked against a fresh read of the Doc.
 
-Still open: section 1, and one "small-scale cloud GPU profiling" left in the Chapter I Statement of the Problem (approved wording C3, not covered by 3.24).
+Third pass, also on 2026-11-03, with Bill's answers:
+- Statement of the Problem: "small-scale cloud GPU profiling" changed to match Chapter II.
+- 1.2: the degree reads "BACHELOR OF SCIENCE IN COMPUTER SCIENCE SPECIALIZED IN DATA SCIENCE" on the title page and twice on the approval sheet (the course-program placeholder is filled). The adviser is also the chairperson, which is correct.
+- 1.1: the approval date is now a blank line for after the defense. The title date "June 2026" stays for now, by Bill's choice.
+- Authors: Bill Ian Alcantara is added as second author on the title page, the approval sheet and the consent form.
+- 1.5: the consent form has both names, the third author line is removed, and the release option is "Available to library patrons immediately". Signatures and date stay blank, for signing.
+- 1.4: the AI-usage statement is written (Claude through Claude Code, for code, drafting and revision, and checks; no data generated). The conflict of interest reads "no conflict" with the alternative removed. The Acknowledgement stays a placeholder for Bill.
+- 1.6: Appendices A to C have headings with placeholder notes, and the appendix intro is updated with its highlight removed.
+- 1.7: Bill confirms Figures 1 to 3 are current.
+- 1.8: the TOC note stays as a reminder; a real TOC must be inserted in Google Docs (Insert > Table of contents), which the API cannot do.
+
+Still open, Bill's to do: the Acknowledgement text, the title-page date, the Appendix A to C documents, signatures and dates, and inserting the real TOC.
 
 ## 1. Blockers: author-only items (cannot be fixed from the repo)
 

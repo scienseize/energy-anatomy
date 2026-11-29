@@ -128,7 +128,7 @@ export function TopBar({ data, config, setConfig, change, setChange, outcome, ba
                 ? `${SWAPS[s.substitution]?.name} in place of the ${name}: estimated change in the energy of a training step, median of ${s.n_passes} measured passes. ${SWAPS[s.substitution]?.kind}.`
                 : `If the ${name} used ${change.cut}% less energy, the training step would use ${Math.abs(outcome.saving).toFixed(2)}% less. Hypothetical: nobody measured this.`}{' '}
               {warn}
-              {s && ' Compute bars are hidden because the study reports no compute shares for swapped models.'}
+              {s && ' The diagram shows energy only, because the study reports no compute shares for swapped models.'}
             </p>
             {proof && (
               <details>

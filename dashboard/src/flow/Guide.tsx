@@ -7,11 +7,11 @@ import { verdict } from '../explain/verdict'
 const INTRO = [
   {
     title: 'What you are looking at',
-    body: 'One training step of a Pythia transformer, forward and backward, measured on an NVIDIA T4. Each card is one part of the model. The red bar is its share of the GPU energy. The blue bar is its share of the arithmetic.',
+    body: 'One training step of a Pythia transformer, forward and backward, measured on an NVIDIA T4. Each row is one token’s vector moving through the model. Each outlined region is one measured component, labelled with its share of the GPU energy and its share of the arithmetic.',
   },
   {
     title: 'The waste score',
-    body: 'Waste score = energy share minus compute share. A positive score means the part costs more energy than its arithmetic explains. That usually happens when it waits on memory. Dashed cards are memory-bound.',
+    body: 'Waste score = energy share minus compute share. A positive score means the part costs more energy than its arithmetic explains. That usually happens when it waits on memory. Red tint marks positive waste; dashed outlines are memory-bound.',
   },
   {
     title: 'Try a change',

@@ -4,7 +4,7 @@ import type { Config, Profile } from '../data/types'
 import { OpenUp } from '../explain/OpenUp'
 import type { Outcome } from '../sandbox/change'
 import { shares } from '../views/shares'
-import { Flow } from './Flow'
+import { Diagram } from './Diagram'
 import { Guide } from './Guide'
 
 interface Props {
@@ -43,15 +43,15 @@ export function Stage({ config, profile, ridge, outcome, changed, selected, sele
             <span className="here">{nameOf(selected)}</span>
           </>
         ) : (
-          <span className="note">Click a card to read about it. Click it again to open it up.</span>
+          <span className="note">Click a component to read about it. Click it again to open it up.</span>
         )}
       </nav>
       <div className="lens" key={zoom ? `in/${selected}` : 'out'}>
         {zoom ? (
           <OpenUp id={selected} config={config} at={op} setAt={setOp} />
         ) : (
-          <Flow
-            layers={config.layers}
+          <Diagram
+            config={config}
             energy={outcome.energy}
             base={s.energy}
             compute={s.compute}
@@ -66,16 +66,13 @@ export function Stage({ config, profile, ridge, outcome, changed, selected, sele
       </div>
       <ul className="legend">
         <li>
-          <i className="energy" /> Energy share
+          <i className="tint-hot" /> Red tint: more energy than arithmetic (positive waste)
         </li>
         <li>
-          <i className="compute" /> Compute share
+          <i className="tint-cool" /> Blue tint: less energy than arithmetic
         </li>
         <li>
-          <i className="dashed" /> Dashed card: memory-bound
-        </li>
-        <li>
-          <i className="was-key" /> Outline: before the change
+          <i className="dashed" /> Dashed outline: memory-bound
         </li>
       </ul>
       <Guide

@@ -1,4 +1,5 @@
-import '@fontsource-variable/caveat'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/inter'
 import { StrictMode } from 'react'

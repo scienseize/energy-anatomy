@@ -10,17 +10,17 @@ export function Findings({ data, config, ranks, selected, select, show }: ViewPr
       <ol className="findings">
         {FINDINGS.map((f) => (
           <li key={f.title}>
-            <h2>{f.title}</h2>
+            <h3>{f.title}</h3>
             <p>{f.body}</p>
             <button type="button" className="link" onClick={() => show(f.config, f.component, f.view)}>
-              {f.view === 'sandbox' ? 'Try it in the sandbox' : 'See it on the model'}
+              {f.view === 'sandbox' ? 'Try the change' : 'See it on the model'}
             </button>
           </li>
         ))}
       </ol>
       <p className="muted">Summarized from Chapter IV of the manuscript. The results hold for the tested T4 benchmark.</p>
 
-      <h2>Decision rule</h2>
+      <h3>Decision rule</h3>
       <p>
         A memory-bound component supports the hypothesis when its waste score is positive in most configurations where it
         is memory-bound, and its median is larger than its interquartile range across passes. The input lookup depends on
@@ -53,7 +53,7 @@ export function Findings({ data, config, ranks, selected, select, show }: ViewPr
         </table>
       </div>
 
-      <h2>Waste scores in {config.id}</h2>
+      <h3>Waste scores in {config.id}</h3>
       <div className="strip waste">
         {[...COMPONENTS]
           .sort((a, b) => ranks[b.id].c4_med - ranks[a.id].c4_med)

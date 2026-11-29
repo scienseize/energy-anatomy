@@ -88,7 +88,9 @@ export function App() {
   }
   const profile = data.profile.find((p) => p.config === config.id)!
   const s = shares(profile)
-  const outcome = apply(data, config, s.energy, change)
+  // With nothing changed, the change picker follows the selected component.
+  const current = change.kind === 'none' ? { ...change, id: selected } : change
+  const outcome = apply(data, config, s.energy, current)
   const props = {
     data,
     config,
@@ -142,7 +144,7 @@ export function App() {
             data={data}
             config={config}
             setConfig={(c) => go(c, selected)}
-            change={change}
+            change={current}
             setChange={(c) => {
               setChange(c)
               if (c.id !== selected) select(c.id)
@@ -156,7 +158,7 @@ export function App() {
             profile={profile}
             ridge={(id) => data.ridge[`${config.id}/${id}`]}
             outcome={outcome}
-            changed={change.kind === 'none' ? undefined : change.id}
+            changed={current.kind === 'none' ? undefined : current.id}
             selected={selected}
             select={select}
             tryChange={tryChange}

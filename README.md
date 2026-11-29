@@ -47,10 +47,13 @@ Energy is measured only on the Kaggle T4. In Kaggle, open `notebooks/kaggle_prof
 
 ## Dashboard
 
+Live: https://energy-anatomy-dashboard.judejosephgarciajr.workers.dev
+
 ```
 cd dashboard
 npm install
 npm run dev      # copies anatomy/data/export/*.json into public/data, then serves
 npm test
 npm run build    # static site in dashboard/dist
+npm run deploy   # build, then deploy to Cloudflare with the cf CLI
 ```

@@ -44,3 +44,13 @@ uv run anatomy profile --dry-run   # harness end to end on CPU with fake energy 
 ```
 
 Energy is measured only on the Kaggle T4. In Kaggle, open `notebooks/kaggle_profile.ipynb` with Accelerator = GPU T4 x2 and Internet on. For the first session, set `SMOKE = True` (about 10 min). After that, run with `SMOKE = False`. To resume after a 12 h session ends, attach the previous notebook version's output as an input; the notebook carries `passes.csv` over and runs `anatomy profile --resume`. Copy the resulting `raw/` folder into `anatomy/data/raw/`.
+
+## Dashboard
+
+```
+cd dashboard
+npm install
+npm run dev      # copies anatomy/data/export/*.json into public/data, then serves
+npm test
+npm run build    # static site in dashboard/dist
+```

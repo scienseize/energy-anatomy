@@ -222,3 +222,28 @@ tr.on { background: var(--manila); }
   .facts { grid-template-columns: 1fr; gap: 0; }
   select { max-width: 100%; }
 }
+
+/* Study pages: a lede, displayed equations, and folded cards for the deeper material. */
+.lede { max-width: 66ch; font-size: 18px; line-height: 1.6; }
+.article > h2.sub, .sub { margin-top: 38px; font-size: 26px; letter-spacing: -0.015em; }
+.eq { margin: 12px 0; padding: 10px 16px; font-family: var(--serif); font-size: 22px; line-height: 1.4; border-left: 3px solid var(--blue); background: var(--card); overflow-x: auto; white-space: nowrap; }
+.fold { margin: 10px 0; border: 1px solid var(--ink); background: var(--card); }
+.fold > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; list-style: none; font-weight: 500; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: '+'; font-family: var(--display); font-size: 22px; line-height: 1; color: var(--blue); }
+.fold[open] > summary::after { content: '−'; }
+.fold > summary:hover { background: var(--manila); }
+.fold-body { padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+.fold-body p { max-width: 70ch; }
+.stages { display: grid; gap: 10px; max-width: 72ch; padding-left: 22px; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+.part { padding: 16px 18px; border: 1px solid var(--ink); background: var(--card); cursor: pointer; }
+.part.on { box-shadow: 6px 6px 0 var(--blue); }
+.part header { display: flex; align-items: baseline; gap: 10px; }
+.part h3 { margin: 0; flex: 1; }
+.part .num { font-size: 13px; color: var(--blue); font-variant-numeric: tabular-nums; }
+.part .score { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.part .score.hot { color: var(--red); }
+.part .fold { background: var(--paper); }
+.findings .fold { align-self: stretch; margin-bottom: 12px; }
+@media (max-width: 560px) { .parts { grid-template-columns: 1fr; } .eq { font-size: 18px; } }

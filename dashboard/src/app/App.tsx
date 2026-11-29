@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ComponentTable } from '../components/ComponentTable'
+import { Transformer } from '../learn/Transformer'
+import { Waste } from '../learn/Waste'
 import { COMPONENTS, type ComponentId } from '../components/info'
 import { load } from '../data/load'
 import type { Config, Dataset } from '../data/types'
@@ -14,10 +15,10 @@ import { pickConfig, toSearch } from './config'
 
 const SECTIONS = [
   { id: 'explore', title: 'Explore' },
-  { id: 'waste', title: 'Waste score' },
-  { id: 'findings', title: 'Findings' },
+  { id: 'transformer', title: 'The transformer' },
+  { id: 'waste', title: 'The waste score' },
   { id: 'roofline', title: 'Roofline' },
-  { id: 'components', title: 'All components' },
+  { id: 'findings', title: 'Findings' },
   { id: 'methods', title: 'Methods' },
 ]
 
@@ -166,56 +167,35 @@ export function App() {
         </section>
         )}
 
+        {page === 'transformer' && (
+          <section id="transformer" className="article page-body">
+            <h2>What is inside a transformer</h2>
+            <Transformer {...props} />
+          </section>
+        )}
         {page === 'waste' && (
-        <section id="waste" className="article page-body">
-          <h2>What is the waste score?</h2>
-          <p>
-            Every part of a transformer does some share of the model's arithmetic, counted in floating-point operations.
-            Every part also uses some share of the GPU's energy. If energy followed arithmetic, the two shares would match.
-          </p>
-          <p className="formula">
-            Waste score <span>=</span> energy share <span>−</span> compute share
-          </p>
-          <p>
-            A positive score marks a part that costs more energy than its arithmetic explains. The roofline model
-            predicts why: a part that does few operations per byte of memory it moves keeps the GPU waiting on memory. The
-            study tested this on 18 configurations: three model sizes, three sequence lengths and two precisions, ten
-            measured passes each.
-          </p>
-          <p>
-            The score is a diagnosis, not a ranking of importance. A part with a high score may still be essential. That
-            is why the sandbox puts the published quality evidence next to each change.
-          </p>
-        </section>
+          <section id="waste" className="article page-body">
+            <h2>How the waste score works</h2>
+            <Waste {...props} />
+          </section>
         )}
-
-        {page === 'findings' && (
-        <section id="findings" className="article page-body">
-          <h2>What the study found</h2>
-          <Findings {...props} />
-        </section>
-        )}
-
         {page === 'roofline' && (
-        <section id="roofline" className="article page-body">
-          <h2>Memory or compute</h2>
-          <p>Each part against the ridge point of the T4 in {config.id}. Select a row to show it on the model.</p>
-          <Roofline {...props} />
-        </section>
+          <section id="roofline" className="article page-body">
+            <h2>Memory or compute</h2>
+            <Roofline {...props} />
+          </section>
         )}
-
-        {page === 'components' && (
-        <section id="components" className="article page-body">
-          <h2>All components</h2>
-          <ComponentTable profile={profile} selected={selected} select={select} />
-        </section>
+        {page === 'findings' && (
+          <section id="findings" className="article page-body">
+            <h2>What the study found</h2>
+            <Findings {...props} />
+          </section>
         )}
-
         {page === 'methods' && (
-        <section id="methods" className="article page-body">
-          <h2>How it was measured</h2>
-          <Methods {...props} />
-        </section>
+          <section id="methods" className="article page-body">
+            <h2>How it was measured</h2>
+            <Methods {...props} />
+          </section>
         )}
       </main>
     </div>

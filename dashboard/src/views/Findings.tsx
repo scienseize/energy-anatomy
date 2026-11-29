@@ -1,5 +1,6 @@
 import { points } from '../components/format'
 import { COMPONENTS, nameOf } from '../components/info'
+import { Fold } from '../learn/Fold'
 import { FINDINGS } from './headlines'
 import type { ViewProps } from './types'
 
@@ -12,6 +13,9 @@ export function Findings({ data, config, ranks, selected, select, show }: ViewPr
           <li key={f.title}>
             <h3>{f.title}</h3>
             <p>{f.body}</p>
+            <Fold title="More detail">
+              <p>{f.detail}</p>
+            </Fold>
             <button type="button" className="link" onClick={() => show(f.config, f.component, f.view)}>
               {f.view === 'sandbox' ? 'Try the change' : 'See it on the model'}
             </button>

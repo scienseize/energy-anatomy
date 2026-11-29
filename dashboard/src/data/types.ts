@@ -63,7 +63,26 @@ export interface Meta {
   notes: string
 }
 
+export interface Swap {
+  config: string
+  substitution: string
+  replaces: string[]
+  n_passes: number
+  e_total_base_j: number
+  e_total_sub_j: number
+  delta_pct_med: number
+  delta_pct_iqr: number
+  replaced_c3_med: number
+  sub_c3_med: number
+}
+
+export interface Sandbox {
+  swaps: Swap[]
+  substitutions: Record<string, { mechanism: string; source: string; published_metric: string; published_value: string }>
+}
+
 export interface Dataset {
+  sandbox: Sandbox
   configs: Config[]
   profile: Profile[]
   ranking: Ranking

@@ -1,6 +1,6 @@
 import type { Dataset } from './types'
 
-export const FILES = ['configs', 'profile', 'ranking', 'meta'] as const
+export const FILES = ['configs', 'profile', 'ranking', 'meta', 'sandbox'] as const
 
 /** Fail loudly if the export files do not cover the same configs. */
 export function check(d: Dataset): Dataset {
@@ -10,6 +10,7 @@ export function check(d: Dataset): Dataset {
     if (!d.ranking?.per_config?.some((r) => r.config === id)) throw new Error(`ranking.json is missing ${id}`)
   }
   if (!d.meta?.gpu) throw new Error('meta.json has no gpu')
+  if (!d.sandbox?.swaps?.length) throw new Error('sandbox.json has no measured swaps')
   return d
 }
 

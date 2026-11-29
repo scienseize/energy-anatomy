@@ -3,12 +3,13 @@ import configs from '../../../anatomy/data/export/configs.json'
 import meta from '../../../anatomy/data/export/meta.json'
 import profile from '../../../anatomy/data/export/profile.json'
 import ranking from '../../../anatomy/data/export/ranking.json'
+import sandbox from '../../../anatomy/data/export/sandbox.json'
 import { pickConfig } from '../app/config'
 import analytical from '../../../anatomy/data/derived/analytical.csv?raw'
 import { check, parseRidge } from './load'
 import type { Dataset } from './types'
 
-const data = { configs, profile, ranking, meta, ridge: parseRidge(analytical) } as unknown as Dataset
+const data = { configs, profile, ranking, meta, sandbox, ridge: parseRidge(analytical) } as unknown as Dataset
 
 test('committed export passes the guard', () => {
   expect(check(data).configs).toHaveLength(18)

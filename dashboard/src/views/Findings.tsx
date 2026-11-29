@@ -1,14 +1,30 @@
 import { points } from '../components/format'
 import { COMPONENTS, nameOf } from '../components/info'
+import { FINDINGS } from './headlines'
 import type { ViewProps } from './types'
 
-export function Decision({ data, config, ranks, selected, select }: ViewProps) {
+export function Findings({ data, config, ranks, selected, select, show }: ViewProps) {
   const max = Math.max(...Object.values(ranks).map((r) => Math.abs(r.c4_med)))
   return (
     <>
+      <ol className="findings">
+        {FINDINGS.map((f) => (
+          <li key={f.title}>
+            <h2>{f.title}</h2>
+            <p>{f.body}</p>
+            <button type="button" className="link" onClick={() => show(f.config, f.component, f.view)}>
+              {f.view === 'sandbox' ? 'Try it in the sandbox' : 'See it on the model'}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="muted">Summarized from Chapter IV of the manuscript. The results hold for the tested T4 benchmark.</p>
+
+      <h2>Decision rule</h2>
       <p>
         A memory-bound component supports the hypothesis when its waste score is positive in most configurations where it
-        is memory-bound, and its median is larger than its interquartile range across passes.
+        is memory-bound, and its median is larger than its interquartile range across passes. The input lookup depends on
+        how the unattributed energy is allocated.
       </p>
       <div className="scroll">
         <table>
@@ -18,7 +34,6 @@ export function Decision({ data, config, ranks, selected, select }: ViewProps) {
               <th>Memory-bound configurations</th>
               <th>Positive waste</th>
               <th>Above IQR</th>
-              <th>Both</th>
               <th>Verdict</th>
             </tr>
           </thead>
@@ -31,16 +46,14 @@ export function Decision({ data, config, ranks, selected, select }: ViewProps) {
                 </td>
                 <td>{d.c4_pos}</td>
                 <td>{d.c4_above_iqr}</td>
-                <td>{d.both}</td>
-                <td>
-                  <span className="tag memory">{d.verdict}</span>
-                </td>
+                <td>{d.verdict}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <h2>Waste score in {config.id}</h2>
+
+      <h2>Waste scores in {config.id}</h2>
       <div className="strip waste">
         {[...COMPONENTS]
           .sort((a, b) => ranks[b.id].c4_med - ranks[a.id].c4_med)

@@ -23,7 +23,7 @@ export function ConfigSelector({
         <fieldset key={key}>
           <legend>{label}</legend>
           {[...new Set(configs.map((c) => String(c[key])))].map((v) => (
-            <label key={v} className="chip">
+            <label key={v} className="pill">
               <input
                 type="radio"
                 name={key}

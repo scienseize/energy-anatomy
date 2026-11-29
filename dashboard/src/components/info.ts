@@ -52,4 +52,12 @@ export const COMPONENTS = [
 
 export type ComponentId = (typeof COMPONENTS)[number]['id']
 
+// Labels short enough to sit under a tile. Panels use the full names.
+export const SHORT: Partial<Record<ComponentId, string>> = {
+  attn_proj: 'Projections',
+  rope: 'Rotary',
+  attn_core: 'Attention',
+  out_proj: 'Out projection',
+}
+
 export const nameOf = (id: string) => COMPONENTS.find((c) => c.id === id)?.name ?? id

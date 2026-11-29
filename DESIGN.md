@@ -170,7 +170,7 @@ Sanity outputs written alongside: Σ C2 = 1, Σ C3 + Unattributed = 1, Σ C4 ove
 
 `data/manual/capability.csv`: `component, capability_rank, evidence, citation, note`
 
-`export/` JSON (dashboard): `configs.json`, `profile.json` (C2, C3 per component per config), `ranking.json` (C4 + capability), `meta.json` (git sha, date, GPU). Values come straight from `derived/`, so the dashboard computes nothing (Phase 7).
+`export/` JSON (dashboard): `configs.json`, `profile.json` (C2, C3 per component per config), `ranking.json` (C4 + capability), `meta.json` (git sha, date, GPU). Values come straight from `derived/`, so the dashboard computes nothing (Phase 7). Changed 2026-11-29 (owner): `sandbox.json` adds the measured substitutions, and the dashboard may compute what-if shares, always labelled hypothetical.
 
 ## 10. Testing
 

@@ -1,39 +1,53 @@
 import { Anatomy } from './Anatomy'
-import { Decision } from './Decision'
+import { Findings } from './Findings'
 import { Methods } from './Methods'
 import { Roofline } from './Roofline'
+import { Sandbox } from './Sandbox'
 
 export const VIEWS = [
   {
     id: 'anatomy',
-    title: 'Anatomy',
+    title: 'Explainer',
     heading: 'Where the energy goes',
-    lede: 'One forward and backward pass. Select a component to compare its energy with its arithmetic.',
-    inspect: true,
+    note: 'red taller than blue means waste',
+    inspect: false,
+    selector: true,
     Body: Anatomy,
+  },
+  {
+    id: 'sandbox',
+    title: 'Sandbox',
+    heading: 'Change one part',
+    note: 'measured swaps first, then your own guesses',
+    inspect: false,
+    selector: true,
+    Body: Sandbox,
   },
   {
     id: 'roofline',
     title: 'Roofline',
     heading: 'Memory or compute',
-    lede: 'Each component against the ridge point of the GPU. Select a row for its details.',
+    note: 'select a row for its details',
     inspect: true,
+    selector: true,
     Body: Roofline,
   },
   {
-    id: 'decision',
-    title: 'Decision rule',
-    heading: 'Does the hypothesis hold',
-    lede: 'The test for each memory-bound component across all configurations. Select a bar for its details.',
-    inspect: true,
-    Body: Decision,
+    id: 'findings',
+    title: 'Findings',
+    heading: 'What the study found',
+    note: 'each one opens on the model',
+    inspect: false,
+    selector: true,
+    Body: Findings,
   },
   {
     id: 'methods',
     title: 'Methods',
     heading: 'How it was measured',
-    lede: 'Provenance of the exported run, and the files behind every number here.',
+    note: 'every number traces to these files',
     inspect: false,
+    selector: false,
     Body: Methods,
   },
 ]

@@ -56,7 +56,14 @@ export function App() {
     history.replaceState(null, '', search + location.hash)
     setUrl({ search, hash: location.hash })
   }
+  const show = (configId: string, component: ComponentId, to: string) => {
+    const search = toSearch(data.configs.find((c) => c.id === configId) ?? config, component)
+    history.pushState(null, '', `${search}#${to}`)
+    setUrl({ search, hash: `#${to}` })
+    scrollTo(0, 0)
+  }
   const props = {
+    show,
     data,
     config,
     profile: data.profile.find((p) => p.config === config.id)!,
@@ -78,20 +85,28 @@ export function App() {
         Skip to content
       </a>
       <nav className="rail" aria-label="Sections">
-        <strong className="brand">Energy anatomy</strong>
-        {VIEWS.map((v) => (
+        <strong className="brand">
+          Energy <em>anatomy</em>
+        </strong>
+        {VIEWS.map((v, i) => (
           <a key={v.id} href={`#${v.id}`} aria-current={v.id === view.id ? 'page' : undefined}>
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {v.title}
           </a>
         ))}
+        <p className="where">
+          {data.meta.gpu}
+          <br />
+          run {data.meta.measurement.run_ids.join(', ')}
+        </p>
       </nav>
-      <main className="card" id="content" tabIndex={-1}>
+      <main className="sheet" id="content" tabIndex={-1}>
         <header>
           <h1>{view.heading}</h1>
-          <p className="muted">{view.lede}</p>
+          <p className="hand">{view.note}</p>
         </header>
-        {view.inspect && <ConfigSelector configs={data.configs} value={config} onChange={(c) => go(c)} />}
-        <view.Body {...props} />
+        {view.selector && <ConfigSelector configs={data.configs} value={config} onChange={(c) => go(c)} />}
+        <view.Body key={view.id} {...props} />
         {view.inspect && (
           <p className="peek">
             <span>
@@ -99,6 +114,7 @@ export function App() {
             </span>
             <button
               type="button"
+              className="link"
               onClick={() => document.getElementById('details')?.scrollIntoView({ block: 'start' })}
             >
               See details

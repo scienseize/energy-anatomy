@@ -1,10 +1,11 @@
 """Dashboard export (DESIGN section 9, Phase 7): JSON copied straight from data/derived/ and the
-tables, so the dashboard computes nothing. Writes data/export/{configs,profile,ranking,meta}.json."""
+tables, so the dashboard computes nothing. Writes data/export/{configs,profile,ranking,meta,sandbox}.json."""
 import csv
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
 
+from anatomy import sandbox
 from anatomy.config import DATA, load_yaml
 from anatomy.harness import _git_sha
 
@@ -69,7 +70,8 @@ def build() -> dict:
                         "last_pass": max(r["ts"] for r in rows), "passes": len(rows)},
         "notes": "Shares and waste from the main run in data/raw/; absolute joules are session-specific (docs/methods.md section 17).",
     }
-    return {"configs": configs, "profile": profile, "ranking": ranking, "meta": meta}
+    return {"configs": configs, "profile": profile, "ranking": ranking, "meta": meta,
+            "sandbox": sandbox.build()}
 
 
 def write() -> list:

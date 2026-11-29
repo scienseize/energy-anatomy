@@ -8,4 +8,6 @@ export interface ViewProps {
   ranks: Record<string, ComponentRank>
   selected: ComponentId
   select: (id: ComponentId) => void
+  /** Open another view on a given configuration and component. */
+  show: (configId: string, component: ComponentId, view: string) => void
 }

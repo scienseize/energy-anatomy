@@ -15,9 +15,9 @@ Profiling and analysis code for Bill's master's thesis: a roofline-based diagnos
 - Protocol: 20 warm-up, rotating input buffers > 4 MB L2, reps calibrated so each window ≥ 2 s, N = 10 passes, idle window every 30 min. Shares use total energy; dynamic energy is an appendix check.
 
 ## Stack
-- Python 3.11, uv with a committed lockfile, `src/anatomy` package, `anatomy` CLI, pytest. `transformers` is a test-only dependency (HF GPTNeoXLayer equivalence test).
-- Kaggle runs a thin notebook: clone, `pip install -e .[gpu]`, `anatomy profile --resume`.
-- Dashboard later: React 19 + Vite + TypeScript, same stack as Bill's LKD dashboard, reading `export/*.json`.
+- Python 3.11, uv with a committed lockfile, all Python under `anatomy/` (`anatomy/src/anatomy` package, `anatomy` CLI, pytest; run from `anatomy/`). `transformers` is a test-only dependency (HF GPTNeoXLayer equivalence test).
+- Kaggle runs a thin notebook: clone, `pip install -e anatomy[gpu]`, `anatomy profile --resume`.
+- Dashboard later: React 19 + Vite + TypeScript, same stack as Bill's LKD dashboard, in `dashboard/`, reading `anatomy/data/export/*.json`.
 
 ## How Bill works
 - Ask at every meaningful design choice instead of deciding. Keep replies short and skip basics.

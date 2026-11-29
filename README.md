@@ -8,6 +8,11 @@ Profiling and analysis code for a master's thesis on the energy anatomy of trans
 ## Layout
 
 ```
+anatomy/                 Python project: measurement, analysis, data (run commands from here)
+dashboard/               research website (React 19 + Vite + TS), reads anatomy/data/export/*.json
+docs/                    methods.md and manuscript drafts
+
+Inside anatomy/:
 configs/                 Pythia configs, grid, T4 hardware, measurement protocol
 src/anatomy/
   config.py              configs -> ModelSpec, RunSpec
@@ -29,6 +34,7 @@ tests/
 ## Use
 
 ```
+cd anatomy
 uv sync
 uv run pytest
 uv run anatomy analytical          # data/derived/analytical.csv
@@ -37,4 +43,4 @@ uv run anatomy analyze             # shares, C4, decision rule: T4-T7, F5, F7 (n
 uv run anatomy profile --dry-run   # harness end to end on CPU with fake energy (no real numbers)
 ```
 
-Energy is measured only on the Kaggle T4. In Kaggle, open `notebooks/kaggle_profile.ipynb` with Accelerator = GPU T4 x2 and Internet on. For the first session, set `SMOKE = True` (about 10 min). After that, run with `SMOKE = False`. To resume after a 12 h session ends, attach the previous notebook version's output as an input; the notebook carries `passes.csv` over and runs `anatomy profile --resume`. Copy the resulting `raw/` folder into `data/raw/`.
+Energy is measured only on the Kaggle T4. In Kaggle, open `notebooks/kaggle_profile.ipynb` with Accelerator = GPU T4 x2 and Internet on. For the first session, set `SMOKE = True` (about 10 min). After that, run with `SMOKE = False`. To resume after a 12 h session ends, attach the previous notebook version's output as an input; the notebook carries `passes.csv` over and runs `anatomy profile --resume`. Copy the resulting `raw/` folder into `anatomy/data/raw/`.

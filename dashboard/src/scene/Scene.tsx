@@ -36,9 +36,11 @@ export interface SceneProps {
   energyOnly?: boolean
   selected: ComponentId
   select: (id: ComponentId) => void
+  /** Selecting the already-selected part opens it up. */
+  open?: () => void
 }
 
-export function Scene({ energy, compute, memory, ghost, energyOnly, selected, select }: SceneProps) {
+export function Scene({ energy, compute, memory, ghost, energyOnly, selected, select, open }: SceneProps) {
   const host = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; yaw: number }>(undefined)
   const [width, setWidth] = useState(900)
@@ -120,11 +122,12 @@ export function Scene({ energy, compute, memory, ghost, energyOnly, selected, se
                 aria-label={`${nameOf(id)}: energy ${pct(energy[id])}${
                   energyOnly ? '' : `, compute ${pct(compute[id])}, ${memory[id] ? 'memory' : 'compute'}-bound`
                 }`}
-                onClick={() => select(id)}
+                onClick={() => (on && open ? open() : select(id))}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
-                    select(id)
+                    if (on && open) open()
+                    else select(id)
                   }
                 }}
               >
@@ -172,6 +175,11 @@ export function Scene({ energy, compute, memory, ghost, energyOnly, selected, se
                   <text className={selected === id ? 'name on' : 'name'} x={lx} y={ly + 19}>
                     {SHORT[id] ?? nameOf(id)}
                   </text>
+                  {selected === id && open && (
+                    <text className="hand" x={tx} y={ty - 40}>
+                      click again to open it up
+                    </text>
+                  )}
                   {selected === id && (
                     <text className="value" x={tx} y={ty - 14}>
                       {pct(energy[id])} energy{energyOnly ? ' after the swap' : `, ${pct(compute[id])} compute`}
